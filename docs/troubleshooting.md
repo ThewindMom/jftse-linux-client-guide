@@ -55,6 +55,8 @@ runtime_kind=proton
 winedebug=-all,+err
 ```
 
+The Proton command should use `waitforexitandrun`, not plain `run`. This keeps the wrapper attached until the Wine process exits and avoids confusing cases where the terminal prompt returns while `FantaTennis.exe` is still alive.
+
 ## Check the 32-bit Address-Space Patch
 
 ```sh

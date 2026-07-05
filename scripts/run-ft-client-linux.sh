@@ -220,7 +220,7 @@ case "$runtime_kind" in
     exec env WINEPREFIX="$PREFIX_DIR" WINEDEBUG="$WINE_DEBUG_CHANNELS" "$runtime_cmd" "$target_exe"
     ;;
   proton)
-    echo "launch_command=(cd $CLIENT_DIR && STEAM_COMPAT_DATA_PATH=$COMPAT_DIR WINEDEBUG=$WINE_DEBUG_CHANNELS $runtime_cmd run $target_exe)"
+    echo "launch_command=(cd $CLIENT_DIR && STEAM_COMPAT_DATA_PATH=$COMPAT_DIR WINEDEBUG=$WINE_DEBUG_CHANNELS $runtime_cmd waitforexitandrun $target_exe)"
     if ((PROBE_ONLY)); then
       exit 0
     fi
@@ -231,7 +231,7 @@ case "$runtime_kind" in
       STEAM_COMPAT_CLIENT_INSTALL_PATH="$CLIENT_DIR" \
       STEAM_COMPAT_APP_ID="${STEAM_COMPAT_APP_ID:-5894}" \
       WINEDEBUG="$WINE_DEBUG_CHANNELS" \
-      "$runtime_cmd" run "$target_exe"
+      "$runtime_cmd" waitforexitandrun "$target_exe"
     ;;
   *)
     echo "error: unsupported runtime selector: $runtime_kind" >&2
